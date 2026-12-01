@@ -71,6 +71,9 @@ add_compile_definitions(
 # This is where your project header files are located.
 include_directories(${CMAKE_CURRENT_LIST_DIR}/include)
 
+set(CAN_PATH ${CMAKE_CURRENT_LIST_DIR}/lib/can2040)
+include(${CAN_PATH}/can2040.cmake)
+
 # The main executable is defined inside the src directory.
 add_subdirectory(src)
 
