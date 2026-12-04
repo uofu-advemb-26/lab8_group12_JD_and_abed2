@@ -1,6 +1,6 @@
 # This is the main binary. List your C files here.
 add_executable(hello_freertos
-    hello_freertos.c
+    main.c
     )
 
 pico_set_program_name(hello_freertos "test")
@@ -8,8 +8,8 @@ pico_set_program_version(hello_freertos "0.1")
 
 # Modify the below lines to enable/disable output over UART/USB.
 # These are mutually exclusive, only set one.
-pico_enable_stdio_uart(hello_freertos 1)
-pico_enable_stdio_usb(hello_freertos 0)
+pico_enable_stdio_uart(hello_freertos 0)
+pico_enable_stdio_usb(hello_freertos 1)
 
 # Add the libraries to the build
 target_link_libraries(hello_freertos PRIVATE
@@ -17,6 +17,7 @@ target_link_libraries(hello_freertos PRIVATE
   pico_multicore
   pico_async_context_freertos
   FreeRTOS-Kernel-Heap4
+  can2040
 )
 
 # The CYW43 is the Wifi/Bluetooth module. If the board is set to pico_w, this
